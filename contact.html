@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — MuseAI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/"><span>◈</span> Muse<span class="dot">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/generate">Generate Music</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <section class="section" style="max-width:700px;">
+      <div class="hero-badge" style="margin-bottom:1.5rem;">
+        <span class="pulse"></span> Get in Touch
+      </div>
+      <h1 class="section-title">Contact &amp; Feedback</h1>
+      <p class="section-sub">
+        Have a feature request, found a bug, or just want to say hi?
+        We'd love to hear from you.
+      </p>
+
+      <form class="contact-form" id="contactForm">
+        <div>
+          <label class="form-label" for="cname">Your Name</label>
+          <input class="form-input" id="cname" type="text" placeholder="Ada Lovelace" required />
+        </div>
+        <div>
+          <label class="form-label" for="cemail">Email Address</label>
+          <input class="form-input" id="cemail" type="email" placeholder="ada@example.com" required />
+        </div>
+        <div>
+          <label class="form-label" for="csubject">Subject</label>
+          <select class="form-select" id="csubject">
+            <option>General Feedback</option>
+            <option>Bug Report</option>
+            <option>Feature Request</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="cmessage">Message</label>
+          <textarea class="form-textarea" id="cmessage" rows="5"
+            placeholder="Tell us what you think…" required></textarea>
+        </div>
+        <button type="submit" class="btn-generate">Send Message</button>
+      </form>
+
+      <!-- Info cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;">
+        <div class="card center">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">📦</div>
+          <div style="font-family:var(--font-head);font-weight:700;color:var(--amber);margin-bottom:0.25rem;">GitHub</div>
+          <div style="color:var(--muted);font-size:0.8rem;">Star the project and contribute on GitHub</div>
+        </div>
+        <div class="card center">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">📖</div>
+          <div style="font-family:var(--font-head);font-weight:700;color:var(--amber);margin-bottom:0.25rem;">Docs</div>
+          <div style="color:var(--muted);font-size:0.8rem;">API documentation at <code style="color:var(--teal)">/docs</code></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Built with <span>♥</span> using Meta MusicGen &amp; FastAPI &nbsp;·&nbsp; MuseAI © 2024</p>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>

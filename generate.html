@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate Music — MuseAI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Loading Overlay ── -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader-rings">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="waveform">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="loading-title">Generating your track…</div>
+    <div class="loading-sub" id="loadingMsg">Initialising model…</div>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <a class="nav-logo" href="/"><span>◈</span> Muse<span class="dot">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/generate" class="active">Generate Music</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div style="padding:2.5rem 2rem 0;max-width:1000px;margin:0 auto;">
+      <div class="hero-badge" style="margin-bottom:1rem;">
+        <span class="pulse"></span> AI Composition Studio
+      </div>
+      <h1 style="font-family:var(--font-head);font-size:2.2rem;font-weight:800;letter-spacing:-0.02em;">
+        Create Your Track
+      </h1>
+      <p style="color:var(--muted);margin-top:0.4rem;">
+        Configure your parameters and let MusicGen compose something unique.
+      </p>
+    </div>
+
+    <div class="gen-layout">
+
+      <!-- ── Control Panel ── -->
+      <div class="card" style="display:flex;flex-direction:column;gap:0.25rem;">
+
+        <div class="form-group">
+          <label class="form-label" for="mood">🎭 Mood</label>
+          <select class="form-select" id="mood">
+            <option value="">Select a mood…</option>
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="energetic">Energetic</option>
+            <option value="calm">Calm</option>
+            <option value="romantic">Romantic</option>
+            <option value="angry">Angry</option>
+            <option value="focused">Focused</option>
+            <option value="dreamy">Dreamy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="genre">🎸 Genre</label>
+          <select class="form-select" id="genre">
+            <option value="">Select a genre…</option>
+            <option value="lo-fi">Lo-Fi</option>
+            <option value="classical">Classical</option>
+            <option value="jazz">Jazz</option>
+            <option value="electronic">Electronic</option>
+            <option value="ambient">Ambient</option>
+            <option value="rock">Rock</option>
+            <option value="hip-hop">Hip-Hop</option>
+            <option value="cinematic">Cinematic</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🥁 Tempo</label>
+          <div class="slider-wrap">
+            <div class="tempo-display">
+              <div>
+                <span class="tempo-value" id="tempoValue">90</span>
+                <span class="tempo-unit"> BPM</span>
+              </div>
+              <span style="font-size:0.72rem;color:var(--muted);">40 – 200</span>
+            </div>
+            <input type="range" id="tempo" min="40" max="200" value="90" step="1" />
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);">
+              <span>Slow</span><span>Moderate</span><span>Fast</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status box — shows what's happening -->
+        <div id="statusBox" style="
+          display:none;
+          padding:0.75rem 1rem;
+          background:#0e1420;
+          border:1px solid rgba(245,166,35,0.3);
+          border-radius:10px;
+          font-size:0.8rem;
+          color:#f5a623;
+          margin-top:0.5rem;
+        "></div>
+
+        <div style="margin-top:0.5rem;">
+          <button id="generateBtn" class="btn-generate" onclick="startGeneration()">
+            ▶ &nbsp; Generate Music
+          </button>
+        </div>
+
+        <p style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:0.75rem;">
+          ⏱ First run downloads the model (~1.8 GB). Generation takes 2–5 min on CPU.
+        </p>
+      </div>
+
+      <!-- ── Player Panel ── -->
+      <div class="player-panel">
+
+        <!-- Placeholder shown before generation -->
+        <div id="playerPlaceholder" class="player-placeholder">
+          <div class="icon">🎧</div>
+          <div style="font-family:var(--font-head);font-weight:700;">
+            Your track will appear here
+          </div>
+          <div>Select parameters and click <em>Generate Music</em></div>
+        </div>
+
+        <!-- Error panel -->
+        <div id="errorPanel" style="
+          display:none;
+          padding:1.5rem;
+          background:#1a0e0e;
+          border:1px solid #e05c5c;
+          border-radius:16px;
+          color:#e05c5c;
+          font-size:0.85rem;
+          line-height:1.7;
+        ">
+          <strong>⚠ Error</strong>
+          <div id="errorMsg" style="margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- Audio player shown after generation -->
+        <div id="playerActive" class="player-active">
+          <div class="track-info">
+            <div class="track-label">Now Playing</div>
+            <div class="track-name" id="trackName">—</div>
+            <div class="prompt-display" id="promptDisplay"></div>
+          </div>
+          <audio id="audioPlayer" controls style="width:100%;"></audio>
+          <a id="downloadBtn" class="download-btn" href="#" download>
+            ⬇ &nbsp; Download WAV
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built with <span>♥</span> using Meta MusicGen &amp; FastAPI &nbsp;·&nbsp; MuseAI © 2024</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       INLINE JAVASCRIPT — directly connects frontend to backend
+       No external dependencies, fires immediately on click
+  ═══════════════════════════════════════════════════════ -->
+  <script>
+
+    // ── Tempo slider ────────────────────────────────────────
+    const tempoSlider  = document.getElementById('tempo');
+    const tempoDisplay = document.getElementById('tempoValue');
+
+    tempoSlider.addEventListener('input', function() {
+      tempoDisplay.textContent = this.value;
+      // Fill track with amber colour
+      var pct = ((this.value - this.min) / (this.max - this.min)) * 100;
+      this.style.background =
+        'linear-gradient(to right, #f5a623 ' + pct + '%, #141d2e ' + pct + '%)';
+    });
+
+    // Set initial fill
+    tempoSlider.dispatchEvent(new Event('input'));
+
+
+    // ── Status helpers ──────────────────────────────────────
+    function setStatus(msg) {
+      var box = document.getElementById('statusBox');
+      box.style.display = 'block';
+      box.textContent = msg;
+      console.log('[MuseAI]', msg);
+    }
+
+    function clearStatus() {
+      document.getElementById('statusBox').style.display = 'none';
+    }
+
+    function showError(msg) {
+      document.getElementById('errorPanel').style.display = 'block';
+      document.getElementById('errorMsg').textContent = msg;
+      document.getElementById('playerPlaceholder').style.display = 'none';
+      console.error('[MuseAI Error]', msg);
+    }
+
+    function hideError() {
+      document.getElementById('errorPanel').style.display = 'none';
+    }
+
+
+    // ── Loading overlay ─────────────────────────────────────
+    var loadingMessages = [
+      "Loading MusicGen model...",
+      "Composing your melody...",
+      "Generating neural harmonics...",
+      "Synthesising audio waveforms...",
+      "Applying tempo transformations...",
+      "Running MusicGen inference...",
+      "Almost there — final mix...",
+    ];
+    var msgTimer = null;
+
+    function showLoading() {
+      document.getElementById('loadingOverlay').classList.add('active');
+      var idx = 0;
+      document.getElementById('loadingMsg').textContent = loadingMessages[0];
+      msgTimer = setInterval(function() {
+        idx = (idx + 1) % loadingMessages.length;
+        document.getElementById('loadingMsg').textContent = loadingMessages[idx];
+      }, 4000);
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.remove('active');
+      if (msgTimer) clearInterval(msgTimer);
+    }
+
+
+    // ── Main generation function — called on button click ───
+    async function startGeneration() {
+      console.log('[MuseAI] Generate button clicked');
+
+      var mood  = document.getElementById('mood').value;
+      var genre = document.getElementById('genre').value;
+      var tempo = parseInt(document.getElementById('tempo').value);
+
+      console.log('[MuseAI] Inputs:', mood, genre, tempo);
+
+      // Validation
+      if (!mood) {
+        alert('Please select a Mood before generating.');
+        return;
+      }
+      if (!genre) {
+        alert('Please select a Genre before generating.');
+        return;
+      }
+
+      // Reset UI
+      hideError();
+      document.getElementById('playerActive').classList.remove('visible');
+      document.getElementById('playerPlaceholder').style.display = 'none';
+      document.getElementById('generateBtn').disabled = true;
+      document.getElementById('generateBtn').textContent = '⏳  Generating...';
+
+      setStatus('⏳ Sending request to AI backend...');
+      showLoading();
+
+      try {
+        // ── POST to FastAPI backend ──────────────────────────
+        setStatus('📡 Connecting to backend at /generate-music ...');
+
+        var response = await fetch('http://127.0.0.1:5000/generate-music', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            mood:     mood,
+            genre:    genre,
+            tempo:    tempo,
+            duration: 15
+          })
+        });
+
+        console.log('[MuseAI] HTTP status:', response.status);
+        setStatus('⚙️ Model is generating audio... please wait');
+
+        var data = await response.json();
+        console.log('[MuseAI] Response:', data);
+
+        if (!response.ok) {
+          throw new Error(data.detail || 'Server returned error ' + response.status);
+        }
+
+        // ── Success — show audio player ──────────────────────
+        setStatus('✅ Track ready!');
+        showAudioPlayer(data, mood, genre, tempo);
+
+      } catch (err) {
+        console.error('[MuseAI] Fetch error:', err);
+
+        var errMsg = err.message;
+
+        // Give helpful message for connection refused
+        if (errMsg.includes('Failed to fetch') || errMsg.includes('NetworkError')) {
+          errMsg = 'Cannot connect to backend. Make sure "python app.py" is running in your terminal, then refresh this page.';
+        }
+
+        showError(errMsg);
+        document.getElementById('playerPlaceholder').style.display = 'flex';
+
+      } finally {
+        hideLoading();
+        clearStatus();
+        document.getElementById('generateBtn').disabled = false;
+        document.getElementById('generateBtn').innerHTML = '▶ &nbsp; Generate Music';
+      }
+    }
+
+
+    // ── Display the audio player with the generated track ───
+    function showAudioPlayer(data, mood, genre, tempo) {
+      // Format track name
+      var name = capitalize(mood) + ' ' + capitalize(genre) + ' — ' + tempo + ' BPM';
+      document.getElementById('trackName').textContent = name;
+      document.getElementById('promptDisplay').textContent = '"' + data.prompt + '"';
+
+      // Set audio source — use full URL to avoid any path issues
+      var audioUrl = 'http://127.0.0.1:5000' + data.audio_url;
+      var audioEl  = document.getElementById('audioPlayer');
+      audioEl.src  = audioUrl;
+      audioEl.load();
+
+      // Auto-play (browser may block, that's fine)
+      audioEl.play().catch(function(e) {
+        console.log('[MuseAI] Autoplay blocked by browser — user can press play manually');
+      });
+
+      // Set download link
+      var dlBtn  = document.getElementById('downloadBtn');
+      dlBtn.href = 'http://127.0.0.1:5000/download/' + data.filename;
+      dlBtn.setAttribute('download', data.filename);
+
+      // Show player, hide placeholder
+      document.getElementById('playerPlaceholder').style.display = 'none';
+      document.getElementById('playerActive').classList.add('visible');
+
+      console.log('[MuseAI] ✅ Audio player loaded:', audioUrl);
+    }
+
+
+    // ── Utility ─────────────────────────────────────────────
+    function capitalize(str) {
+      if (!str) return str;
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+  </script>
+
+</body>
+</html>

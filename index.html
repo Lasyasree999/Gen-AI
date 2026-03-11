@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Music Generator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a class="nav-logo" href="/"><span>◈</span> Muse<span class="dot">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/generate">Generate Music</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse"></span> Powered by Meta MusicGen
+      </div>
+      <h1>
+        Music created by<br>
+        <span class="accent">Artificial</span>
+        <span class="accent2"> Intelligence</span>
+      </h1>
+      <p>
+        Describe your mood, pick a genre, set the tempo — and let our generative AI
+        compose a unique instrumental track just for you. Every creation is one-of-a-kind.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+        <a href="/generate" class="btn btn-primary">▶ &nbsp; Start Generating</a>
+        <a href="/about" class="btn btn-outline">How it works</a>
+      </div>
+    </section>
+
+    <!-- Stats row -->
+    <section class="section" style="padding-top:0;">
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center; max-width:600px; margin:0 auto 4rem;">
+        <div class="card">
+          <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--amber);">8+</div>
+          <div style="color:var(--muted);font-size:0.8rem;">Moods</div>
+        </div>
+        <div class="card">
+          <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--teal);">8+</div>
+          <div style="color:var(--muted);font-size:0.8rem;">Genres</div>
+        </div>
+        <div class="card">
+          <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--amber);">∞</div>
+          <div style="color:var(--muted);font-size:0.8rem;">Unique Tracks</div>
+        </div>
+      </div>
+
+      <!-- Mini feature tiles -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎵</div>
+          <div class="feature-title">AI Composition</div>
+          <div class="feature-desc">Meta MusicGen generates novel melodies in real-time — no two tracks are ever the same.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌈</div>
+          <div class="feature-title">Mood-Based</div>
+          <div class="feature-desc">From dreamy ambience to aggressive rock — your emotional input shapes every note.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⬇️</div>
+          <div class="feature-title">Downloadable</div>
+          <div class="feature-desc">Every generated track can be saved as a high-quality WAV file — yours to keep forever.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Built with <span>♥</span> using Meta MusicGen &amp; FastAPI &nbsp;·&nbsp; MuseAI © 2024</p>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>

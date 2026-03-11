@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — MuseAI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/"><span>◈</span> Muse<span class="dot">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/generate">Generate Music</a></li>
+      <li><a href="/features" class="active">Features</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <section class="section">
+      <div class="hero-badge" style="margin-bottom:1.5rem;">
+        <span class="pulse"></span> Platform Capabilities
+      </div>
+      <h1 class="section-title">What MuseAI can do</h1>
+      <p class="section-sub">
+        Every feature is designed to give you maximum creative control with minimal effort.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">AI Music Generation</div>
+          <div class="feature-desc">
+            Powered by Meta's MusicGen — a transformer-based generative model trained on
+            20,000+ hours of licensed music. It generates audio token-by-token from your
+            text prompt, producing coherent melodies with real musical structure.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌊</div>
+          <div class="feature-title">Mood-Based Composition</div>
+          <div class="feature-desc">
+            Select from 8 emotional moods — happy, sad, energetic, calm, romantic, angry,
+            focused, or dreamy. Each mood influences the prompt sent to the model, shaping
+            the harmonic character and rhythmic energy of the output.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Real-Time Audio Generation</div>
+          <div class="feature-desc">
+            Generation happens in real-time on your local machine. The model processes your
+            parameters and returns a freshly composed audio file within seconds to a minute,
+            depending on hardware.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⬇️</div>
+          <div class="feature-title">Downloadable Tracks</div>
+          <div class="feature-desc">
+            Every generated track is saved as a high-quality WAV file in the
+            <code style="color:var(--teal)">generated_music/</code> folder and can be
+            downloaded directly from the browser. Use them in your projects royalty-free.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎛️</div>
+          <div class="feature-title">Tempo Control</div>
+          <div class="feature-desc">
+            A smooth BPM slider lets you dial in your ideal tempo between 40 and 200 BPM.
+            The value is woven directly into the generation prompt so the model targets
+            your chosen pace.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <div class="feature-title">8 Distinct Genres</div>
+          <div class="feature-desc">
+            Choose from Lo-Fi, Classical, Jazz, Electronic, Ambient, Rock, Hip-Hop, or
+            Cinematic. Each genre descriptor shapes the instrumentation and production
+            style of the generated output.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-title">100% Local &amp; Private</div>
+          <div class="feature-desc">
+            All generation runs locally on your machine. No audio is sent to external
+            servers. Your creative ideas remain entirely private.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <div class="feature-title">REST API</div>
+          <div class="feature-desc">
+            A clean FastAPI backend exposes <code style="color:var(--teal)">POST /generate-music</code>
+            and <code style="color:var(--teal)">GET /download/{'{filename}'}</code> endpoints so you
+            can integrate MuseAI into any application.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Built with <span>♥</span> using Meta MusicGen &amp; FastAPI &nbsp;·&nbsp; MuseAI © 2024</p>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>

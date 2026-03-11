@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MuseAI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/"><span>◈</span> Muse<span class="dot">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/generate">Generate Music</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <section class="section">
+      <div class="hero-badge" style="margin-bottom:1.5rem;">
+        <span class="pulse"></span> Under the Hood
+      </div>
+      <h1 class="section-title">How it works</h1>
+      <p class="section-sub">
+        From your mood selection to the final WAV file — here's the full pipeline.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>User Input → Prompt Engineering</h3>
+            <p>
+              When you select a mood, genre, and BPM, the backend converts those choices
+              into a rich natural-language prompt. For example: <em style="color:var(--teal)">
+              "Generate a happy lo-fi instrumental at 90 BPM, uplifting and cheerful,
+              with vinyl crackle, soft beats and mellow chords. No vocals."</em>
+              This prompt is the creative brief handed to the AI model.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>MusicGen Transformer Model</h3>
+            <p>
+              Meta's MusicGen is an auto-regressive transformer that operates on
+              EnCodec audio tokens. It processes the text prompt through a T5 text encoder,
+              then generates audio tokens one at a time — conditioned on both the prompt
+              and all previously generated tokens. This produces coherent musical structure
+              rather than random noise.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Audio Decoding &amp; Saving</h3>
+            <p>
+              The generated tokens are decoded back into a raw audio waveform using
+              Meta's EnCodec neural codec. The output is a stereo/mono waveform sampled
+              at 32,000 Hz, which is written to disk as a WAV file using
+              <code style="color:var(--teal)">soundfile</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>FastAPI Delivery</h3>
+            <p>
+              The FastAPI backend serves the generated file URL back to the browser
+              in a JSON response. The frontend immediately loads it into an HTML5
+              <code style="color:var(--teal)">&lt;audio&gt;</code> element and offers
+              a one-click download button.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h3>You Listen &amp; Download</h3>
+            <p>
+              The track plays directly in the browser. Click the download button to save
+              the WAV file to your device. All files are also stored in the
+              <code style="color:var(--teal)">generated_music/</code> folder on the server
+              for later retrieval via the <code style="color:var(--teal)">GET /download/{'{filename}'}</code>
+              endpoint.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech stack -->
+      <div style="margin-top:3rem;">
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1.5rem;">Technology Stack</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">🧠</div>
+            <div style="font-family:var(--font-head);font-weight:700;color:var(--amber);">MusicGen</div>
+            <div style="color:var(--muted);font-size:0.8rem;">Meta AI Generative Model</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">⚡</div>
+            <div style="font-family:var(--font-head);font-weight:700;color:var(--amber);">FastAPI</div>
+            <div style="color:var(--muted);font-size:0.8rem;">Async Python Web Framework</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">🔥</div>
+            <div style="font-family:var(--font-head);font-weight:700;color:var(--amber);">PyTorch</div>
+            <div style="color:var(--muted);font-size:0.8rem;">Deep Learning Runtime</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">🎙️</div>
+            <div style="font-family:var(--font-head);font-weight:700;color:var(--amber);">Audiocraft</div>
+            <div style="color:var(--muted);font-size:0.8rem;">Meta Audio Research Library</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Built with <span>♥</span> using Meta MusicGen &amp; FastAPI &nbsp;·&nbsp; MuseAI © 2024</p>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>

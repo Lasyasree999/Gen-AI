@@ -1,0 +1,25 @@
+# ── Core Web Framework ────────────────────────────
+fastapi==0.111.0
+uvicorn==0.29.0
+python-multipart==0.0.9
+jinja2==3.1.4
+aiofiles==23.2.1
+
+# ── Audio / Numpy ─────────────────────────────────
+numpy
+soundfile==0.12.1
+pydub==0.25.1
+
+# ── ML / AI ───────────────────────────────────────
+# Install torch separately with the right index:
+#   CPU:  pip install torch==2.1.0 torchaudio==2.1.0 --index-url https://download.pytorch.org/whl/cpu
+#   GPU:  pip install torch==2.1.0 torchaudio==2.1.0 --index-url https://download.pytorch.org/whl/cu118
+
+# HuggingFace (fallback if audiocraft won't install)
+transformers>=4.39.0
+sentencepiece
+
+# ── audiocraft (Windows: use install_windows.bat) ─
+# DO NOT run:  pip install audiocraft          ← doesn't exist on PyPI
+# DO NOT run:  pip install git+https://...     ← needs C++ Build Tools for 'av' and 'pesq' deps
+# INSTEAD run: install_windows.bat            ← handles everything correctly
